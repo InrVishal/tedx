@@ -13,8 +13,8 @@ export const Timeline = () => {
   const activeEvent = siteData.pastEvents.find(e => e.year === activeYear) || siteData.pastEvents[0];
 
   return (
-    <section id="timeline" ref={containerRef} className="relative py-32 bg-zinc-950 overflow-hidden">
-      <div className="container mx-auto px-6 mb-20">
+    <section id="timeline" ref={containerRef} className="relative py-16 sm:py-24 md:py-32 bg-zinc-950 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 mb-12 sm:mb-20">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -22,24 +22,23 @@ export const Timeline = () => {
           className="flex flex-col md:flex-row md:items-end justify-between space-y-6 md:space-y-0"
         >
           <div>
-            <div className="flex items-center space-x-4 text-ted-red mb-6">
-              <History size={24} />
-              <h4 className="font-bold text-xs tracking-[0.5em] uppercase">The Legacy</h4>
+            <div className="flex items-center space-x-3 sm:space-x-4 text-ted-red mb-4 sm:mb-6">
+              <History size={20} />
+              <h4 className="font-bold text-xs tracking-[0.3em] sm:tracking-[0.5em] uppercase">The Legacy</h4>
             </div>
-            <h2 className="text-6xl md:text-9xl font-black tracking-tighter uppercase leading-[0.85] text-white">
+            <h2 className="text-4xl sm:text-6xl md:text-9xl font-black tracking-tighter uppercase leading-[0.85] text-white">
               A Journey of <br /> <span className="text-white/10">Inspiration</span>
             </h2>
           </div>
-          
-          <div className="flex flex-col items-end">
-            <div className="flex space-x-4 mb-8">
+
+          <div className="flex flex-col items-start md:items-end w-full md:w-auto">
+            <div className="flex flex-wrap gap-2 sm:gap-4 mb-4 sm:mb-8 w-full">
               {siteData.pastEvents.map((event) => (
                 <button
                   key={event.year}
                   onClick={() => setActiveYear(event.year)}
-                  className={`relative px-8 py-4 text-2xl font-black tracking-tighter transition-all rounded-2xl overflow-hidden group ${
-                    activeYear === event.year ? "text-white bg-ted-red shadow-2xl" : "text-white/30 hover:text-white hover:bg-white/5"
-                  }`}
+                  className={`relative flex-1 sm:flex-none px-4 sm:px-8 py-3 sm:py-4 text-lg sm:text-2xl font-black tracking-tighter transition-all rounded-xl sm:rounded-2xl overflow-hidden group border border-white/5 active:scale-95 ${activeYear === event.year ? "text-white bg-ted-red shadow-2xl border-ted-red/50" : "text-white/30 hover:text-white hover:bg-white/5"
+                    }`}
                 >
                   {event.year}
                   {activeYear === event.year && (
@@ -56,37 +55,37 @@ export const Timeline = () => {
         </motion.div>
       </div>
 
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         <motion.div
           key={activeYear}
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: [0.215, 0.61, 0.355, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-24 items-center"
         >
           {/* Content */}
-          <div className="order-2 lg:order-1 flex flex-col items-start space-y-10">
+          <div className="order-2 lg:order-1 flex flex-col items-start space-y-6 sm:space-y-10 w-full">
             <div>
-              <motion.h3 
+              <motion.h3
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-4"
+                className="text-3xl sm:text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-3 sm:mb-4"
               >
                 TEDx <span className="text-ted-red">VNRVJIET</span> <br />
                 <span className="text-white/40 italic">{activeEvent.theme}</span>
               </motion.h3>
-              <p className="text-xl md:text-2xl text-white/50 leading-relaxed font-medium">
+              <p className="text-base sm:text-xl md:text-2xl text-white/50 leading-relaxed font-medium">
                 {activeEvent.description}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 w-full">
               {activeEvent.highlights.map((highlight, idx) => (
-                <div key={idx} className="p-6 bg-white/5 border border-white/10 rounded-2xl flex items-center space-x-6">
-                   <div className="w-12 h-12 rounded-full bg-ted-red/20 flex items-center justify-center text-ted-red font-black text-lg">
-                     0{idx + 1}
-                   </div>
-                   <span className="text-lg font-bold tracking-tight text-white/80">{highlight}</span>
+                <div key={idx} className="p-4 sm:p-6 bg-white/5 border border-white/10 rounded-xl sm:rounded-2xl flex items-center space-x-4 sm:space-x-6">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-ted-red/20 flex items-center justify-center text-ted-red font-black text-base sm:text-lg flex-shrink-0">
+                    0{idx + 1}
+                  </div>
+                  <span className="text-sm sm:text-lg font-bold tracking-tight text-white/80">{highlight}</span>
                 </div>
               ))}
             </div>
@@ -94,15 +93,15 @@ export const Timeline = () => {
             <motion.button
               whileHover={{ scale: 1.05, x: 10 }}
               whileTap={{ scale: 0.95 }}
-              className="group flex items-center space-x-4 px-10 py-5 bg-white text-black font-black text-sm tracking-[0.2em] rounded-full shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-all hover:bg-ted-red hover:text-white"
+              className="w-full sm:w-auto flex justify-center items-center space-x-3 sm:space-x-4 px-6 sm:px-10 py-4 sm:py-5 bg-white text-black font-black text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] rounded-full shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-all hover:bg-ted-red hover:text-white group"
             >
               <span>EXPLORE {activeYear} ARCHIVE</span>
-              <ArrowRight size={20} className="transition-transform group-hover:translate-x-2" />
+              <ArrowRight size={18} className="transition-transform group-hover:translate-x-2" />
             </motion.button>
           </div>
 
           {/* Media */}
-          <div className="order-1 lg:order-2 relative aspect-[4/3] rounded-[3rem] overflow-hidden group shadow-2xl">
+          <div className="order-1 lg:order-2 relative aspect-[4/3] rounded-2xl sm:rounded-[3rem] overflow-hidden group shadow-2xl">
             <img
               src={activeEvent.image}
               alt={activeEvent.theme}
@@ -110,32 +109,32 @@ export const Timeline = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
-               <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-xl border border-white/40 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-                 <PlayCircle size={40} className="text-white fill-white/20" />
-               </div>
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/20 backdrop-blur-xl border border-white/40 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+                <PlayCircleIcon size={32} className="text-white fill-white/20" />
+              </div>
             </div>
           </div>
         </motion.div>
       </div>
-      
+
       {/* Decorative Year Number */}
-      <div className="absolute bottom-[-10%] right-[-10%] opacity-[0.02] text-[40vw] font-black pointer-events-none select-none text-white tracking-tighter">
+      <div className="absolute bottom-[-10%] right-[-10%] opacity-[0.02] text-[30vw] sm:text-[40vw] font-black pointer-events-none select-none text-white tracking-tighter">
         {activeYear}
       </div>
     </section>
   );
 };
 
-const PlayCircle = ({ size, className }: { size: number, className?: string }) => (
-  <svg 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="1.5" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
+const PlayCircleIcon = ({ size, className }: { size: number, className?: string }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className={className}
   >
     <circle cx="12" cy="12" r="10" />

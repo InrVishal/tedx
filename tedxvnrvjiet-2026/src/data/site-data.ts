@@ -3,9 +3,10 @@ export const siteData = {
     name: "TEDxVNRVJIET 2026",
     theme: "Numina",
     subtitle: "Hidden Forces That Inspire Awe",
-    date: "2026-10-15T09:00:00",
+    date: "2026-03-12T09:00:00",
     venue: "VNRVJIET KS Auditorium, Hyderabad",
     description: "An exploration of the unseen forces that shape our reality, from the microscopic to the cosmic, the biological to the digital.",
+    registrationLink: "https://example.com/register", // TODO: Replace with your actual payment gateway link
   },
   speakers: [
     {
@@ -13,34 +14,34 @@ export const siteData = {
       name: "E. Damodar, IPS",
       title: "IG of Police, Andhra Pradesh",
       talk: "The Hidden Fabric of Reality",
-      bio: "Legal consultant - Criminal Law, IPR, Data privacy &Fintech MHA-recognized Resource Person on New Criminal Laws speaker at NSG, CBI Academy, Nalsar, UoH, ASCI National Security Expert. Published in The Hindu and TOI",
+      bio: "Legal consultant - Criminal Law, IPR, Data privacy & Fintech MHA-recognized Resource Person on New Criminal Laws speaker at NSG, CBI Academy, Nalsar, UoH, ASCI National Security Expert. Published in The Hindu and TOI",
       image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600",
       social: { twitter: "#", linkedin: "#" },
     },
     {
       id: 2,
-      name: "Marcus Vane",
-      title: "AI Ethics Specialist & Futurist",
-      talk: "The Invisible Algorithms of Control",
-      bio: "Marcus Vane advises global tech firms on the ethical implications of autonomous systems that guide our daily decisions without us knowing.",
+      name: "Speaker 2",
+      title: "Title TBA",
+      talk: "Talk Title TBA",
+      bio: "Speaker details coming soon. Stay tuned for the official announcement.",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600",
       social: { twitter: "#", linkedin: "#" },
     },
     {
       id: 3,
-      name: "Aisha Karim",
-      title: "Bio-Artist & Environmentalist",
-      talk: "Mycelium: The Earth's Silent Nervous System",
-      bio: "Aisha creates immersive art installations using living fungal networks, highlighting the intricate connectivity of the natural world.",
+      name: "Speaker 3",
+      title: "Title TBA",
+      talk: "Talk Title TBA",
+      bio: "Speaker details coming soon. Stay tuned for the official announcement.",
       image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600",
       social: { twitter: "#", linkedin: "#" },
     },
     {
       id: 4,
-      name: "Julian Brooks",
-      title: "Social Architect",
-      talk: "The Gravity of Collective Belief",
-      bio: "Julian studies how ideas gain mass and momentum, creating invisible gravity wells that pull entire civilizations towards a common future.",
+      name: "Speaker 4",
+      title: "Title TBA",
+      talk: "Talk Title TBA",
+      bio: "Speaker details coming soon. Stay tuned for the official announcement.",
       image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600",
       social: { twitter: "#", linkedin: "#" },
     }
@@ -79,13 +80,12 @@ export const siteData = {
     { name: "TechNova", logo: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" },
     { name: "EcoStream", logo: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" },
     { name: "FutureLabs", logo: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" },
-    { name: "BioGen", logo: "https://upload.wikimedia.org/wikipedia/commons/b/b1/Tesla_Motors.svg" },
     { name: "Lumina", logo: "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" }
   ],
+  // TODO: Replace with actual organizer details - names, roles, images, and social links
   team: [
-    { name: "Siddharth Rao", role: "Lead Organizer", image: "https://i.pravatar.cc/150?u=sid" },
-    { name: "Ananya Kapoor", role: "Curation Head", image: "https://i.pravatar.cc/150?u=ananya" },
-    { name: "Varun Reddy", role: "Design Lead", image: "https://i.pravatar.cc/150?u=varun" },
-    { name: "Maya Singh", role: "Tech & Innovation", image: "https://i.pravatar.cc/150?u=maya" }
+    { name: "Organizer 1", role: "Lead Organizer", image: "https://i.pravatar.cc/400?u=organizer1" },
+    { name: "Organizer 2", role: "Co-Organizer", image: "https://i.pravatar.cc/400?u=organizer2" },
+    { name: "Organizer 3", role: "Co-Organizer", image: "https://i.pravatar.cc/400?u=organizer3" },
   ]
 };
